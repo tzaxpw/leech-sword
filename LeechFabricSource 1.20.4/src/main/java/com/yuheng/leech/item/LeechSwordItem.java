@@ -154,6 +154,10 @@ public class LeechSwordItem extends PickaxeItem {
         return player.getMainHandStack().getItem() instanceof LeechSwordItem;
     }
 
+    public static boolean isLeechSwordInEitherHand(PlayerEntity player) {
+        return isLeechSwordMainHand(player) || player.getOffHandStack().getItem() instanceof LeechSwordItem;
+    }
+
     public static boolean isLeechSwordActiveItem(PlayerEntity player) {
         return player.getActiveItem().getItem() instanceof LeechSwordItem;
     }

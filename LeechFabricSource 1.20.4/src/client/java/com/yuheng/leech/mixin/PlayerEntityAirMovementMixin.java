@@ -24,7 +24,7 @@ public abstract class PlayerEntityAirMovementMixin {
                 || player.getAbilities().flying || player.isFallFlying()
                 || player.isTouchingWater() || player.isInLava()
                 || !client.options.jumpKey.isPressed()
-                || !LeechSwordItem.isLeechSwordMainHand(player)) {
+                || !LeechSwordItem.isLeechSwordInEitherHand(player)) {
             return;
         }
 
