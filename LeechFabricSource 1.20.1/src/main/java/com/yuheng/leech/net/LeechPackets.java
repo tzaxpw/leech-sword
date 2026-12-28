@@ -38,7 +38,7 @@ public final class LeechPackets {
     }
 
     private static void handleAirJump(ServerPlayerEntity player) {
-        if (!LeechSwordItem.isLeechSwordMainHand(player) || player.isOnGround()) {
+        if (!LeechSwordItem.isLeechSwordInEitherHand(player) || player.isOnGround()) {
             return;
         }
         LeechPlayer.applyAirJump(player);

@@ -90,6 +90,6 @@ public class LeechClient implements ClientModInitializer {
         return client.player != null && client.world != null && client.currentScreen == null
                 && client.options.jumpKey.isPressed()
                 && !client.player.isOnGround()
-                && LeechSwordItem.isLeechSwordMainHand(client.player);
+                && LeechSwordItem.isLeechSwordInEitherHand(client.player);
     }
 }
