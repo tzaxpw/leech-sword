@@ -46,6 +46,21 @@ public final class LeechPackets {
         CHANNEL.sendToServer(request);
     }
 
+    // Only normal inventory slots participate. Keep the original off-hand duplicate guard.
+    private static void moveSwordToFirstSlot(ServerPlayer player) {
+        var inventory = player.getInventory();
+        var slots = inventory.items;
+        for (int slot = 0; slot < slots.size(); slot++) {
+            if (!(slots.get(slot).getItem() instanceof LeechSwordItem)) continue;
+            if (slot == 0) return;
+
+            java.util.Collections.swap(slots, 0, slot);
+            inventory.setChanged();
+            player.containerMenu.broadcastChanges();
+            return;
+        }
+    }
+
     private static void handle(ServerPlayer player, Request request) {
         if (player == null) return;
         switch (request) {
@@ -56,7 +71,10 @@ public final class LeechPackets {
                 CHANNEL.send(PacketDistributor.PLAYER.with(() -> player), Reply.JUMP_APPLIED);
             }
             case SUMMON_SWORD -> {
-                if (LeechPlayer.hasLeechSword(player)) return;
+                if (LeechPlayer.hasLeechSword(player)) {
+                    moveSwordToFirstSlot(player);
+                    return;
+                }
                 var stack = LeechSwordItem.createDefaultStack();
                 if (!player.getInventory().add(stack)) player.drop(stack, false);
             }

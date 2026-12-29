@@ -1,7 +1,7 @@
 {
   "item.leech.leech": "Leech Sword",
   "category.leech": "Leech Sword",
-  "key.leech.summon_sword": "Summon Leech Sword",
+  "key.leech.summon_sword": "Summon or Move Leech Sword to Slot 1",
   "key.leech.open_storage": "Open Leech Storage",
   "container.leech.storage": "Leech Storage"
 }
