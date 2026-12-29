@@ -5,6 +5,8 @@
 - 测试环境 Java 17、Fabric Loader 0.20.1、Fabric API 0.97.3+1.20.4
 - 使用项目 Gradle Wrapper 与 Loom 离线构建。
 
+用户已在完整 DeceasedCraft DH Edition 中实测确认 Forge V28 可用。该实例保留 N 召唤或换剑、C 打开仓库，因为 V 已用于 TaCZ 近战。两版 Fabric 的测试均在独立实例中完成。
+
 ## 隔离客户端与内置服务端
 
 Check.java 是独立测试模组源码，未打入正式 JAR。仅在临时游戏目录通过 -Dleech.isolatedV28=true 启用，会新建超平坦世界并重设测试角色物品栏。测试通过游戏按键映射模拟按键，走正式客户端事件、发包、服务端处理和物品栏同步。未测试独立多人服务器。

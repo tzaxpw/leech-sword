@@ -4,6 +4,8 @@ Press **V** to summon a Leech Sword if you have none. If you already carry one, 
 
 The hotbar is searched before the backpack. A sword already in slot 1 stays there. A sword held only in the off hand stays in that hand and prevents another summon. Existing custom bindings still work. If V is bound to another action, search for Leech Sword in Controls.
 
+The user confirmed Forge V28 in DeceasedCraft DH Edition. That profile keeps N for summon or swap and C for storage because TaCZ melee uses V. Both Fabric builds passed isolated tests.
+
 Choose one Java 17 JAR for your Minecraft version and loader. Remove the previous Leech Sword JAR before installing the new one. Use matching copies on the client and server.
 
 | Minecraft | Loader | Install | Source and build instructions |

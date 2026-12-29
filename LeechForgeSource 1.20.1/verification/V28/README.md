@@ -3,7 +3,9 @@
 - 成品 Leech-Sword-V28-Forge-1.20.1.jar
 - SHA-256 `0494CA1709D7F1CA549CEFB5C7A3F82E7BF76478AAC7D931CA3B9CA617A3CE1E`
 - 测试环境 Java 17、Forge 47.4.10、Hold My Items 1.0.6、Leech HMI Compat 1.1.2
-- 使用 Java 17 目标离线编译全部源码，按 Forge 47.4.10 映射用 ForgeAutoRenamingTool 重映射。Mixin 未改，沿用 V27 refmap。HMI 日志确认已排除 Leech 专属第一人称渲染。另以旧键位 N（召唤）和 C（仓库）再次验证，V 不触发召唤，N 通过 10 组召唤和交换测试。未在完整 DeceasedCraft 中重测 V28。
+- 使用 Java 17 目标离线编译全部源码，按 Forge 47.4.10 映射用 ForgeAutoRenamingTool 重映射。Mixin 未改，沿用 V27 refmap。HMI 日志确认已排除 Leech 专属第一人称渲染。另以旧键位 N（召唤）和 C（仓库）再次验证，V 不触发召唤，N 通过 10 组召唤和交换测试。
+
+用户已在完整 DeceasedCraft DH Edition 中实测确认 Forge V28 可用。该实例保留 N 召唤或换剑、C 打开仓库，因为 V 已用于 TaCZ 近战。两版 Fabric 的测试均在独立实例中完成。
 
 ## 隔离客户端与内置服务端
 
