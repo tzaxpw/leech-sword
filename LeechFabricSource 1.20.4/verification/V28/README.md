@@ -1,0 +1,37 @@
+# Leech Sword V28 · Fabric-1.20.4
+
+- 成品 Leech-Sword-V28-Fabric-1.20.4.jar
+- SHA-256 `F3F265A0F33F9BBC6C34A520132F537052B906D04A96D4B6AA201ABF76C058EB`
+- 测试环境 Java 17、Fabric Loader 0.20.1、Fabric API 0.97.3+1.20.4
+- 使用项目 Gradle Wrapper 与 Loom 离线构建。
+
+## 隔离客户端与内置服务端
+
+Check.java 是独立测试模组源码，未打入正式 JAR。仅在临时游戏目录通过 -Dleech.isolatedV28=true 启用，会新建超平坦世界并重设测试角色物品栏。测试通过游戏按键映射模拟按键，走正式客户端事件、发包、服务端处理和物品栏同步。未测试独立多人服务器。
+
+1. 新配置下按 N 不召唤，按 V 在无剑时正常插入。第 1 格有物品时新剑进入下一空格，满包只掉落一把。
+2. 背包、快捷栏分别测试第 1 格为空及有 23 颗自定义 NBT 钻石的情况。再测第 1 格已有剑、仅副手有剑、多剑及第 1 格与其他格同时有剑。有剑用例重复按键，核对服务端原对象、两端全部 41 格、数量、NBT、掉落实体及选中格。
+3. 模式 0–3 为右惯用手主手、副手和左惯用手主手、副手。模式 4 为双持，5 为空手。检查格挡状态、第一和第三人称截图及空跳。五组持剑 20 tick 上升约 6.76 格，空手约 1.02 格。
+
+## 测试输出
+
+~~~text
+V28 PASS old N server + client
+V28 PASS summon server + client
+V28 PASS bag empty server + client
+V28 PASS bag swap server + client
+V28 PASS hotbar empty server + client
+V28 PASS hotbar swap server + client
+V28 PASS first slot server + client
+V28 PASS offhand only server + client
+V28 PASS multiple server + client
+V28 PASS first plus others server + client
+V28 PASS full bag server + client
+PROBE mode=0 arm=RIGHT use=MAIN_HAND dy=6.7617946535536575 server=6.42801598688699 block=true vy=0.3337786666666667
+PROBE mode=1 arm=RIGHT use=OFF_HAND dy=6.7617946535536575 server=6.42801598688699 block=true vy=0.3337786666666667
+PROBE mode=2 arm=LEFT use=MAIN_HAND dy=6.7617946535536575 server=6.42801598688699 block=true vy=0.3337786666666667
+PROBE mode=3 arm=LEFT use=OFF_HAND dy=6.7617946535536575 server=6.42801598688699 block=true vy=0.3337786666666667
+PROBE mode=4 arm=RIGHT use=MAIN_HAND dy=6.7617946535536575 server=6.42801598688699 block=true vy=0.3337786666666667
+PROBE mode=5 arm=RIGHT use=MAIN_HAND dy=1.024424088213685 server=1.252203340253729 block=false vy=-0.22768848754498797
+PROBE PASS V28
+~~~

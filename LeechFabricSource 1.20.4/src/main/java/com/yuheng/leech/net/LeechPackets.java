@@ -47,8 +47,24 @@ public final class LeechPackets {
         ServerPlayNetworking.send(player, AIR_JUMP_APPLIED, PacketByteBufs.empty());
     }
 
+    // Only normal inventory slots participate. Keep the original off-hand duplicate guard.
+    private static void moveSwordToFirstSlot(ServerPlayerEntity player) {
+        var inventory = player.getInventory();
+        var slots = inventory.main;
+        for (int slot = 0; slot < slots.size(); slot++) {
+            if (!(slots.get(slot).getItem() instanceof LeechSwordItem)) continue;
+            if (slot == 0) return;
+
+            java.util.Collections.swap(slots, 0, slot);
+            inventory.markDirty();
+            player.currentScreenHandler.sendContentUpdates();
+            return;
+        }
+    }
+
     private static void handleSummonSword(ServerPlayerEntity player) {
         if (LeechPlayer.hasLeechSword(player)) {
+            moveSwordToFirstSlot(player);
             return;
         }
 
