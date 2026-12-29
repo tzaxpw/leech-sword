@@ -24,7 +24,7 @@ public class LeechClient implements ClientModInitializer {
         summonSwordKey = KeyBindingHelper.registerKeyBinding(new KeyBinding(
                 "key.leech.summon_sword",
                 InputUtil.Type.KEYSYM,
-                GLFW.GLFW_KEY_N,
+                GLFW.GLFW_KEY_V,
                 "category.leech"
         ));
 
