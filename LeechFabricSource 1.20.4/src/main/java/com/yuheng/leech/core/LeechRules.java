@@ -7,7 +7,9 @@ public final class LeechRules {
     public static final int TPS = 20;
     public static final int COOLDOWN = 180 * TPS, PROTECTION = 5 * TPS;
     public static final int SLOW_TICKS = 6 * TPS, SLOW_AMPLIFIER = 1, HIT_WINDOW = 20;
-    public static final int USE_TICKS = 72000, STORAGE_SIZE = 54;
+    public static final int USE_TICKS = 72000, STORAGE_PAGE_SIZE = 54, STORAGE_PAGES = 4;
+    // Vanilla persists Slot as an unsigned byte. Keep the original slots 0..53 on page one.
+    public static final int STORAGE_SIZE = STORAGE_PAGE_SIZE * STORAGE_PAGES;
     public static final int DURABILITY = 2500, MINING_LEVEL = 4, ENCHANTABILITY = 15;
     public static final float MINING_SPEED = 8.0F, COBWEB_PROGRESS = 0.5F;
     public static final float DAMAGE_TAKEN = 0.35F;

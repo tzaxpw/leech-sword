@@ -38,6 +38,7 @@ public final class LeechClient {
                 if (canAirJump(client)) LeechPlayer.applyAirJump(client.player);
             });
             MinecraftForge.EVENT_BUS.addListener(LeechClient::tick);
+            MinecraftForge.EVENT_BUS.addListener(StorageButtons::init);
         });
     }
 

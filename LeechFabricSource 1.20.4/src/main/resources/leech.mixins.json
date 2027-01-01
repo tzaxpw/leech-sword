@@ -12,6 +12,7 @@
     "ServerPlayerReviveProtectionMixin"
   ],
   "client": [
+    "StorageButtonsMixin",
     "ClientPlayerEntityMovementMixin",
     "PlayerEntityAirMovementMixin"
   ],

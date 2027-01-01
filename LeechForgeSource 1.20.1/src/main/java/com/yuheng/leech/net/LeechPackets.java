@@ -1,14 +1,10 @@
 package com.yuheng.leech.net;
 
 import com.yuheng.leech.LeechMod;
+import com.yuheng.leech.storage.LeechStorageMenu;
 import com.yuheng.leech.handler.LeechPlayer;
 import com.yuheng.leech.item.LeechSwordItem;
-import com.yuheng.leech.storage.LeechPersistentInventory;
-import com.yuheng.leech.storage.LeechStorageState;
-import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.SimpleMenuProvider;
-import net.minecraft.world.inventory.ChestMenu;
 import net.minecraftforge.network.NetworkDirection;
 import net.minecraftforge.network.NetworkRegistry;
 import net.minecraftforge.network.PacketDistributor;
@@ -78,14 +74,7 @@ public final class LeechPackets {
                 var stack = LeechSwordItem.createDefaultStack();
                 if (!player.getInventory().add(stack)) player.drop(stack, false);
             }
-            case OPEN_STORAGE -> {
-                if (!LeechSwordItem.isLeechSwordMainHand(player)) return;
-                var state = LeechStorageState.get(player.getServer());
-                var storage = new LeechPersistentInventory(state.getInventory(player.getUUID()), state);
-                player.openMenu(new SimpleMenuProvider(
-                        (id, inventory, owner) -> ChestMenu.sixRows(id, inventory, storage),
-                        Component.translatable("container.leech.storage")));
-            }
+            case OPEN_STORAGE -> LeechStorageMenu.openFirst(player);
         }
     }
 }

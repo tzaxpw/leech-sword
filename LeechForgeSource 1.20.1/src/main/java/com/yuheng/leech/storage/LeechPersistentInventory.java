@@ -1,5 +1,9 @@
 package com.yuheng.leech.storage;
 
+import com.yuheng.leech.core.LeechRules;
+import java.util.Collections;
+import java.util.List;
+
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.ContainerHelper;
 import net.minecraft.world.Container;
@@ -7,11 +11,13 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.core.NonNullList;
 
 public class LeechPersistentInventory implements Container {
-    private final NonNullList<ItemStack> stacks;
+    private final List<ItemStack> stacks;
     private final LeechStorageState state;
 
-    public LeechPersistentInventory(NonNullList<ItemStack> stacks, LeechStorageState state) {
-        this.stacks = stacks;
+    public LeechPersistentInventory(NonNullList<ItemStack> stacks, LeechStorageState state, int page) {
+        if (page < 0 || page >= LeechRules.STORAGE_PAGES) throw new IllegalArgumentException("Invalid storage page");
+        int start = page * LeechRules.STORAGE_PAGE_SIZE;
+        this.stacks = stacks.subList(start, start + LeechRules.STORAGE_PAGE_SIZE);
         this.state = state;
     }
 
@@ -74,7 +80,7 @@ public class LeechPersistentInventory implements Container {
 
     @Override
     public void clearContent() {
-        stacks.clear();
+        Collections.fill(stacks, ItemStack.EMPTY);
         this.setChanged();
     }
 }

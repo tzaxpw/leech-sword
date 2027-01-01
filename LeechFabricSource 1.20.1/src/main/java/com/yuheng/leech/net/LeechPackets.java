@@ -1,17 +1,13 @@
 package com.yuheng.leech.net;
 
 import com.yuheng.leech.LeechMod;
+import com.yuheng.leech.storage.LeechStorageMenu;
 import com.yuheng.leech.handler.LeechPlayer;
 import com.yuheng.leech.item.LeechSwordItem;
-import com.yuheng.leech.storage.LeechPersistentInventory;
-import com.yuheng.leech.storage.LeechStorageState;
 import net.fabricmc.fabric.api.networking.v1.PacketByteBufs;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.item.ItemStack;
-import net.minecraft.screen.GenericContainerScreenHandler;
-import net.minecraft.screen.SimpleNamedScreenHandlerFactory;
 import net.minecraft.server.network.ServerPlayerEntity;
-import net.minecraft.text.Text;
 import net.minecraft.util.Identifier;
 
 public final class LeechPackets {
@@ -33,7 +29,7 @@ public final class LeechPackets {
         );
 
         ServerPlayNetworking.registerGlobalReceiver(OPEN_STORAGE, (server, player, handler, buf, responseSender) ->
-                server.execute(() -> handleOpenStorage(player))
+                server.execute(() -> LeechStorageMenu.openFirst(player))
         );
     }
 
@@ -74,17 +70,4 @@ public final class LeechPackets {
         }
     }
 
-    private static void handleOpenStorage(ServerPlayerEntity player) {
-        if (!LeechSwordItem.isLeechSwordMainHand(player)) {
-            return;
-        }
-
-        LeechStorageState state = LeechStorageState.get(player.getServer());
-        LeechPersistentInventory inventory = new LeechPersistentInventory(state.getInventory(player.getUuid()), state);
-
-        player.openHandledScreen(new SimpleNamedScreenHandlerFactory(
-                (syncId, playerInventory, playerEntity) -> GenericContainerScreenHandler.createGeneric9x6(syncId, playerInventory, inventory),
-                Text.translatable("container.leech.storage")
-        ));
-    }
 }

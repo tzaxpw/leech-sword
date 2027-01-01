@@ -7,7 +7,7 @@ modId="leech"
 version="${file.jarVersion}"
 displayName="Leech Sword"
 authors="yuheng"
-description="""Leech Sword V28 for Minecraft 1.20.1 (Forge)."""
+description="""Leech Sword V29 for Minecraft 1.20.1 (Forge)."""
 
 [[dependencies.leech]]
 modId="forge"
