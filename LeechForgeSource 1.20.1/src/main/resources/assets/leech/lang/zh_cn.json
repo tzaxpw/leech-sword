@@ -1,5 +1,4 @@
 {
-  "container.leech.storage.page": "Leech 仓库 %s/%s",
-  "container.leech.previous": "上一页",
-  "container.leech.next": "下一页"
+  "container.leech.storage.cycle": "Leech 仓库 %s/%s",
+  "key.leech.open_storage": "打开 Leech 仓库 / 下一页"
 }

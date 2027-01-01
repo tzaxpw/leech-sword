@@ -12,9 +12,13 @@
     "ServerPlayerReviveProtectionMixin"
   ],
   "client": [
-    "StorageButtonsMixin",
     "ClientPlayerEntityMovementMixin",
-    "PlayerEntityAirMovementMixin"
+    "PlayerEntityAirMovementMixin",
+    "StorageTitleAccessor",
+    "StorageKeyboardMixin",
+    "StorageMouseMixin",
+    "StorageSlotsMixin",
+    "StoragePageMixin"
   ],
   "injectors": {
     "defaultRequire": 1

@@ -2,9 +2,7 @@
   "item.leech.leech": "Leech Sword",
   "category.leech": "Leech Sword",
   "key.leech.summon_sword": "Summon or Move Leech Sword to Slot 1",
-  "key.leech.open_storage": "Open Leech Storage",
+  "key.leech.open_storage": "Open Leech Storage / Next Page",
   "container.leech.storage": "Leech Storage",
-  "container.leech.storage.page": "Leech Storage %s/%s",
-  "container.leech.previous": "Previous page",
-  "container.leech.next": "Next page"
+  "container.leech.storage.cycle": "Leech Storage %s/%s"
 }

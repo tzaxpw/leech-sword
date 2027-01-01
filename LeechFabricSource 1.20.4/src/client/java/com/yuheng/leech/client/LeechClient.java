@@ -17,7 +17,7 @@ import org.lwjgl.glfw.GLFW;
 
 public class LeechClient implements ClientModInitializer {
     private static KeyBinding summonSwordKey;
-    private static KeyBinding openStorageKey;
+    static KeyBinding openStorageKey;
 
     @Override
     public void onInitializeClient() {

@@ -19,7 +19,7 @@ import org.lwjgl.glfw.GLFW;
 @Mod.EventBusSubscriber(modid = LeechMod.MOD_ID, value = Dist.CLIENT, bus = Mod.EventBusSubscriber.Bus.MOD)
 public final class LeechClient {
     private static final KeyMapping SUMMON = new KeyMapping("key.leech.summon_sword", GLFW.GLFW_KEY_V, "category.leech");
-    private static final KeyMapping STORAGE = new KeyMapping("key.leech.open_storage", GLFW.GLFW_KEY_G, "category.leech");
+    static final KeyMapping STORAGE = new KeyMapping("key.leech.open_storage", GLFW.GLFW_KEY_G, "category.leech");
 
     @SubscribeEvent
     public static void keys(RegisterKeyMappingsEvent event) {
@@ -38,7 +38,6 @@ public final class LeechClient {
                 if (canAirJump(client)) LeechPlayer.applyAirJump(client.player);
             });
             MinecraftForge.EVENT_BUS.addListener(LeechClient::tick);
-            MinecraftForge.EVENT_BUS.addListener(StorageButtons::init);
         });
     }
 

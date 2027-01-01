@@ -14,7 +14,14 @@
   ],
   "client": [
     "ClientPlayerEntityMovementMixin",
-    "PlayerEntityAirMovementMixin"
+    "PlayerEntityAirMovementMixin",
+    "StorageTitleAccessor",
+    "StorageKeyboardMixin",
+    "StorageMouseMixin",
+    "StorageSlotsMixin",
+    "StoragePageMixin"
   ],
-  "injectors": { "defaultRequire": 1 }
+  "injectors": {
+    "defaultRequire": 1
+  }
 }

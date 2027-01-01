@@ -11,14 +11,20 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.core.NonNullList;
 
 public class LeechPersistentInventory implements Container {
-    private final List<ItemStack> stacks;
+    private final List<ItemStack> inventory;
+    private List<ItemStack> stacks;
     private final LeechStorageState state;
 
     public LeechPersistentInventory(NonNullList<ItemStack> stacks, LeechStorageState state, int page) {
+        this.inventory = stacks;
+        this.state = state;
+        showPage(page);
+    }
+
+    void showPage(int page) {
         if (page < 0 || page >= LeechRules.STORAGE_PAGES) throw new IllegalArgumentException("Invalid storage page");
         int start = page * LeechRules.STORAGE_PAGE_SIZE;
-        this.stacks = stacks.subList(start, start + LeechRules.STORAGE_PAGE_SIZE);
-        this.state = state;
+        this.stacks = inventory.subList(start, start + LeechRules.STORAGE_PAGE_SIZE);
     }
 
     @Override
